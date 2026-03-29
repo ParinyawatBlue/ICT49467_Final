@@ -38,6 +38,24 @@
               ℹ️ เกี่ยวกับเรา (About)
             </router-link>
           </li>
+          <li class="nav-item">
+            <router-link 
+              to="/Newproduct" 
+              class="nav-link fw-semibold px-3 rounded"
+              exact-active-class="active bg-primary-subtle text-primary"
+            >
+              เพิ่มสินค้า (Newproduct)
+            </router-link>
+          </li>
+           <li class="nav-item">
+            <router-link 
+              to="/product" 
+              class="nav-link fw-semibold px-3 rounded"
+              exact-active-class="active bg-primary-subtle text-primary"
+            >
+              สินค้า (Product)
+            </router-link>
+          </li>
         </ul>
       </div>
 

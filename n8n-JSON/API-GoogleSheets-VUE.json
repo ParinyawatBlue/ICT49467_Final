@@ -1,0 +1,616 @@
+{
+  "name": "API-GoogleSheets-VUE",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "data",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        -224
+      ],
+      "id": "7db8cf5b-c8aa-4ed1-8b3e-8dd1d6cb27b5",
+      "name": "Webhook",
+      "webhookId": "11c5395b-b291-43d4-81f0-9d35899b738b"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1z_OAIRG3ZNp8uDT5r5xkElq0rBJX58UFUUlia1rDEQY",
+          "mode": "list",
+          "cachedResultName": "ลงทะเบียน_week5",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1z_OAIRG3ZNp8uDT5r5xkElq0rBJX58UFUUlia1rDEQY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 766921962,
+          "mode": "list",
+          "cachedResultName": "register",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1z_OAIRG3ZNp8uDT5r5xkElq0rBJX58UFUUlia1rDEQY/edit#gid=766921962"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -336,
+        -240
+      ],
+      "id": "9724ace3-f67a-483b-b0e9-ab661bd2d2bc",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sjNd8beUoHlD3YGU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "99ef47c7-c163-4899-be33-bd0c786c594b",
+              "name": "t_date",
+              "value": "={{ $json['ประทับเวลา'] }}",
+              "type": "string"
+            },
+            {
+              "id": "fae2174a-d92f-404a-add2-3b6a06876238",
+              "name": "id",
+              "value": "={{ $json['รหัสนักศึกษา'] }}",
+              "type": "string"
+            },
+            {
+              "id": "aed17b90-234a-49b1-b0b3-daab6add5d3c",
+              "name": "fullname",
+              "value": "={{ $json['ชื่อ - นามสกุล'] }}",
+              "type": "string"
+            },
+            {
+              "id": "7d4ed12e-9be9-4bdb-9fd3-fc147eadd864",
+              "name": "department",
+              "value": "={{ $json['คณะ'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -112,
+        -240
+      ],
+      "id": "05f099bc-2da1-4d7c-9ddb-8a7a48dcbf1d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        112,
+        -240
+      ],
+      "id": "e1dfc673-a79a-4dcc-ad11-62ae4b0c2769",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "register",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -592,
+        128
+      ],
+      "id": "45fab182-2388-4358-87f3-7479bf4636c3",
+      "name": "Webhook1",
+      "webhookId": "6b00c748-ee3c-4465-b43a-433893c117af"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df38336b-5838-4320-a138-c401824d63fb",
+              "name": "tdate",
+              "value": "={{ $json.body.tdate }}",
+              "type": "string"
+            },
+            {
+              "id": "79976101-c4e1-40da-ba2c-9f644d89dfa7",
+              "name": "id",
+              "value": "={{ $json.body.id }}",
+              "type": "string"
+            },
+            {
+              "id": "bf0ec2d3-3c3e-41f2-8712-6440846c97f9",
+              "name": "fullname",
+              "value": "={{ $json.body.fullname }}",
+              "type": "string"
+            },
+            {
+              "id": "f110052b-79e0-4fb6-8ffd-6dcd006ca93e",
+              "name": "department",
+              "value": "={{ $json.body.department }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -400,
+        128
+      ],
+      "id": "fa74920d-b1bc-4ef0-b968-09b9cf2b3c5f",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2976d10e-0a91-4c6e-99b9-39ad110fe73c",
+              "leftValue": "={{ $json.tdate }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "0c3cc86e-9b24-4398-b9b5-bd468c0940c0",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "faf5b321-9977-4877-90b8-494f21e2dc22",
+              "leftValue": "={{ $json.fullname }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "13e75aa4-e806-4571-92d0-1fbb1f6b896e",
+              "leftValue": "={{ $json.department }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        128
+      ],
+      "id": "303d472a-4bea-4a2a-ba09-ae69ba42c6de",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1z_OAIRG3ZNp8uDT5r5xkElq0rBJX58UFUUlia1rDEQY",
+          "mode": "list",
+          "cachedResultName": "ลงทะเบียน_week5",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1z_OAIRG3ZNp8uDT5r5xkElq0rBJX58UFUUlia1rDEQY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 766921962,
+          "mode": "list",
+          "cachedResultName": "register",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1z_OAIRG3ZNp8uDT5r5xkElq0rBJX58UFUUlia1rDEQY/edit#gid=766921962"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ประทับเวลา": "={{ $json.tdate }}",
+            "รหัสนักศึกษา": "={{ $json.id }}",
+            "ชื่อ - นามสกุล": "={{ $json.fullname }}",
+            "คณะ": "={{ $json.department }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ประทับเวลา",
+              "displayName": "ประทับเวลา",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "รหัสนักศึกษา",
+              "displayName": "รหัสนักศึกษา",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ชื่อ - นามสกุล",
+              "displayName": "ชื่อ - นามสกุล",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "คณะ",
+              "displayName": "คณะ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        16
+      ],
+      "id": "eed1b148-d111-4619-af5d-ede8d20bf4d6",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sjNd8beUoHlD3YGU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "djappstore01@gmail.com",
+        "subject": "ข้อมูลการลงทะเบียน",
+        "emailType": "text",
+        "message": "=วันที่ลงทะเบียน : {{ $json['ประทับเวลา'] }}\nรหัสนักศึกษา : {{ $json['รหัสนักศึกษา'] }}\nชื่อ-นามสกุล : {{ $json['ชื่อ - นามสกุล'] }}\nคณะ : {{ $json['คณะ'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        16
+      ],
+      "id": "c6462a07-f235-4137-8060-2a06e32ff0a9",
+      "name": "Send a message",
+      "webhookId": "7cdc494e-dab6-462f-b465-dd71a67a7edc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ui6HMBy4ot9Pa6mn",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"msg\": \"ข้อมูลถูกบันทึกแล้ว\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        464,
+        16
+      ],
+      "id": "0922bc14-84b4-466d-aa70-ce7f866c6611",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"msg\": \"กรุณากรอกข้อมูลให้ครบถ้วน\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -16,
+        224
+      ],
+      "id": "ad238a78-a587-4acc-8299-97225ddc5bf4",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "path": "product",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -608,
+        448
+      ],
+      "id": "535496be-f29b-4ac8-b456-79d5dfae1b73",
+      "name": "Webhook2",
+      "webhookId": "4c4f3d86-3fe3-497b-96c7-64af43f7c177"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Xdt12VOd_W_CT7dnPYpp7qk6tAGx-R9SLAiCbe-qsvw",
+          "mode": "list",
+          "cachedResultName": "products_67703590",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Xdt12VOd_W_CT7dnPYpp7qk6tAGx-R9SLAiCbe-qsvw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "product",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Xdt12VOd_W_CT7dnPYpp7qk6tAGx-R9SLAiCbe-qsvw/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -400,
+        448
+      ],
+      "id": "71b848a2-6654-46e0-bd45-d479cd16e3c9",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sjNd8beUoHlD3YGU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "45bd7aa9-5e27-45b8-bd74-6c9704cde9ad",
+              "name": "idpd",
+              "value": "={{ $json['รหัสสินค้า'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8943452a-1568-44d5-811b-19bc36a9c168",
+              "name": "namepd",
+              "value": "={{ $json['ชื่อสินค้า'] }}",
+              "type": "string"
+            },
+            {
+              "id": "5b8cb8cb-5eb0-47f5-8e00-0e862eb36dfd",
+              "name": "qtpd",
+              "value": "={{ $json['จำนวน'] }}",
+              "type": "string"
+            },
+            {
+              "id": "d849b573-c9d9-4479-8581-5369e3e5581e",
+              "name": "prqd",
+              "value": "={{ $json['ราคา'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        448
+      ],
+      "id": "2348d77c-22e5-49b0-bb76-f662189911b9",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        48,
+        448
+      ],
+      "id": "5dc496a5-7e87-4deb-8984-c6cf0fa04f73",
+      "name": "Respond to Webhook3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e96db048-1eb1-489e-b31b-65194b7ebd17",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "abdb3de6ec2974d79c883e94b81fc787bfff30dc8173052cf766d7eb4c1c17d0"
+  },
+  "id": "KKq2q0UmMbOkFk6h",
+  "tags": []
+}
